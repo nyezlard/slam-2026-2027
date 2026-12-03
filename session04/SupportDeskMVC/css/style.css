@@ -1,0 +1,305 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background: #f3f5f7;
+}
+
+body {
+    margin: 0;
+    padding: 2.5rem 1.25rem;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+    color: #24313d;
+    background: #f3f5f7;
+}
+
+main {
+    width: 100%;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 2rem 2.25rem;
+    background: #ffffff;
+    border: 1px solid #d9e0e6;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(30, 45, 60, 0.08);
+}
+
+h1 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    color: #1d3557;
+}
+
+h2 {
+    margin-top: 2rem;
+    margin-bottom: 0.9rem;
+    padding-bottom: 0.45rem;
+    color: #294c70;
+    border-bottom: 2px solid #dbe7f1;
+}
+
+p {
+    margin-top: 0.6rem;
+    margin-bottom: 0.9rem;
+}
+
+a {
+    color: #245f91;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+nav a {
+    margin-right: 1rem;
+}
+
+/* Formulaires principaux : une carte par fonctionnalité. */
+main > form {
+    margin: 0 0 1.5rem;
+    padding: 1.25rem 1.4rem;
+    background: #fafcfd;
+    border: 1px solid #d6e0e8;
+    border-radius: 10px;
+}
+
+label {
+    display: block;
+    margin-top: 0.85rem;
+    font-weight: 600;
+    color: #34495e;
+}
+
+label:first-child {
+    margin-top: 0;
+}
+
+input,
+select,
+textarea,
+button {
+    font: inherit;
+}
+
+input:not([type="checkbox"]):not([type="hidden"]),
+select,
+textarea {
+    width: 100%;
+    margin-top: 0.3rem;
+    padding: 0.65rem 0.75rem;
+    color: #24313d;
+    background: #ffffff;
+    border: 1px solid #bcc8d2;
+    border-radius: 7px;
+}
+
+input:not([type="checkbox"]):not([type="hidden"]):focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #4f82ad;
+    box-shadow: 0 0 0 3px rgba(79, 130, 173, 0.14);
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+input[type="checkbox"] {
+    margin-right: 0.35rem;
+}
+
+button {
+    margin-top: 1rem;
+    padding: 0.6rem 1rem;
+    color: #ffffff;
+    background: #315f86;
+    border: 1px solid #315f86;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #244c70;
+    border-color: #244c70;
+}
+
+/* Tableaux */
+table {
+    width: 100%;
+    margin: 0 0 1.5rem;
+    border-spacing: 0;
+    border-collapse: separate;
+    background: #ffffff;
+    border: 1px solid #cfd9e2;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th,
+td {
+    padding: 0.7rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+    border-right: 1px solid #dbe2e8;
+    border-bottom: 1px solid #dbe2e8;
+}
+
+th:last-child,
+td:last-child {
+    border-right: 0;
+}
+
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+th {
+    color: #263f58;
+    background: #edf3f7;
+    font-weight: 700;
+}
+
+tbody tr:nth-child(even) {
+    background: #fafcfd;
+}
+
+tbody tr:hover {
+    background: #f1f6fa;
+}
+
+/* Le petit formulaire Supprimer reste compact dans la cellule du tableau. */
+td form {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+td form button {
+    margin: 0 0 0 0.35rem;
+    padding: 0.35rem 0.6rem;
+    font-size: 0.92rem;
+}
+
+.actions {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.erreur,
+.succes {
+    margin: 1rem 0;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+}
+
+.erreur {
+    color: #7a1f1f;
+    background: #fff4f4;
+    border: 1px solid #d7a1a1;
+}
+
+.succes {
+    color: #215c2c;
+    background: #f2fbf4;
+    border: 1px solid #a7cfad;
+}
+
+/* Résultats de recherche et détail d'évaluation. */
+main > ul,
+#detail-evaluation {
+    margin: 0 0 1.5rem;
+    padding: 1.15rem 1.35rem;
+    background: #fafcfd;
+    border: 1px solid #d6e0e8;
+    border-radius: 10px;
+}
+
+main > ul {
+    padding-left: 2.4rem;
+}
+
+#detail-evaluation h2 {
+    margin-top: 0;
+}
+
+#detail-evaluation table {
+    margin-bottom: 0;
+}
+
+/* Page de connexion : plus petite et centrée. */
+body.page-connexion {
+    min-height: 100vh;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body.page-connexion main {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 1.8rem 2rem;
+}
+
+body.page-connexion h1 {
+    margin-bottom: 1.2rem;
+    text-align: center;
+    font-size: 1.65rem;
+}
+
+body.page-connexion main > form {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+}
+
+body.page-connexion button {
+    width: 100%;
+}
+
+body.page-connexion main > p:last-child {
+    margin-top: 1.2rem;
+    margin-bottom: 0;
+    padding-top: 1rem;
+    color: #63717e;
+    font-size: 0.9rem;
+    text-align: center;
+    border-top: 1px solid #e1e6ea;
+}
+
+@media (max-width: 760px) {
+    body {
+        padding: 1rem 0.65rem;
+    }
+
+    main {
+        padding: 1.25rem 1rem;
+        border-radius: 10px;
+    }
+
+    main > form {
+        padding: 1rem;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    td form button {
+        margin-top: 0.35rem;
+        margin-left: 0;
+    }
+}

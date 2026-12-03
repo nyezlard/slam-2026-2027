@@ -1,0 +1,36 @@
+=== Tests unitaires (Controleur/Modele) ===
+[PASS] T1 Alice voit 2 incidents
+[PASS] T2 Karim voit 1 incident
+[PASS] T3 Admin (aucun incident) voit 0 incident
+[PASS] T4 Alice ne voit pas l'incident de Karim
+[PASS] T5 Utilisateur inexistant (999) -> 0 incident
+[PASS] T6 Insertion valide retourne []
+[PASS] T7 utilisateur_id enregistré = 2
+[PASS] T8 bloquant = 1, statut = ouvert
+[PASS] T9 Karim voit maintenant 2 incidents
+[PASS] T10 Alice en voit toujours 2 (pas de fuite)
+[PASS] T11 Titre vide refusé
+[PASS] T12 Description vide refusée
+[PASS] T13 Priorité invalide refusée
+[PASS] T14 Catégorie 0 refusée
+[PASS] T15 Aucune ligne insérée par les cas invalides (total=4)
+[PASS] T16 Insertion avec utilisateur inexistant rejetée par la FK
+[PASS] T17 Injection SQL neutralisée (table incident intacte)
+[PASS] T18 Id "1 OR 1=1" casté -> seulement incidents de l'utilisateur 1
+
+=== Tests HTTP (parcours complet) ===
+[PASS] H1 Index.php sans session -> redirection 302
+[PASS] H2 Mauvais mot de passe -> pas de redirection (200)
+[PASS] H3 Connexion Alice -> 302
+[PASS] H4 Connexion Karim -> 302
+[PASS] H5 Alice voit "Wi-Fi impossible"
+[PASS] H6 Alice ne voit PAS "Écran secondaire" (Karim)
+[PASS] H7 Karim voit "Écran secondaire"
+[PASS] H8 Karim ne voit PAS "Wi-Fi impossible" (Alice)
+[PASS] H9 Création par Alice -> 302 (PRG)
+[PASS] H10 Incident créé rattaché à Alice (id=1)
+[PASS] H11 Karim ne voit pas l'incident d'Alice
+[PASS] H12 Champ POST utilisateur_id=2 ignoré : incident reste à Alice
+[PASS] H13 Après déconnexion, Index.php -> 302
+
+Résultat : 31 réussis, 0 échoués

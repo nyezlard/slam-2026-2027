@@ -11,59 +11,84 @@ class Controleur
         $this->unModele = new Modele();
     }
 
-
-    public function selectAll_incidents()
+    public function estConnecte()
     {
-        return $this->unModele->selectAll_incidents();
+        return $this->unModele->estConnecte();
     }
-    
+
+    public function authentifier($email, $motDePasse)
+    {
+        $email = trim($email);
+
+        if ($email === '' || $motDePasse === '') {
+            return false;
+        }
+
+        $utilisateur = $this->unModele->selectUtilisateurByEmail($email);
+
+        if ($utilisateur === false) {
+            return false;
+        }
+
+        if (!password_verify($motDePasse, $utilisateur['mot_de_passe'])) {
+            return false;
+        }
+
+        unset($utilisateur['mot_de_passe']);
+
+        return $utilisateur;
+    }
+
     public function selectAll_categories()
     {
         return $this->unModele->selectAll_categories();
     }
 
-    public function insert_incidents($tab)
+    public function selectAll_incidents($utilisateurId)
+    {
+        return $this->unModele->selectAll_incidents((int) $utilisateurId);
+    }
+
+    public function insert_incident($utilisateurId, $tab)
     {
         $titre = trim($tab['titre'] ?? '');
-        $description = trim($tab['description'] ??'');
-        $priorite = $tab['priorite'];
-        $categorie_id = (int) $tab['categorie_id'] ?? 0;
+        $description = trim($tab['description'] ?? '');
+        $priorite = $tab['priorite'] ?? '';
+        $categorieId = (int) ($tab['categorie_id'] ?? 0);
+        $bloquant = isset($tab['bloquant']) ? 1 : 0;
+        $erreurs = [];
 
-        //On créé un tableau qui va récuperer toutes les erreurs de saisie
-        $erreur = [];
-
-        //On verifie que chaque champs est bien rempli
         if ($titre === '') {
-            $erreur[] = 'Veuillez remplir le titre';
+            $erreurs[] = 'Le titre est obligatoire.';
         }
 
         if ($description === '') {
-            $erreur[] = 'Veuillez remplir la déscription';
+            $erreurs[] = 'La description est obligatoire.';
         }
 
-        if (!in_array($priorite, ['basse','normale','haute'], true)) {
-            $erreur[] = 'La priorité est invalide';
+        if (!in_array($priorite, ['basse', 'normale', 'haute'], true)) {
+            $erreurs[] = 'La priorité est invalide.';
         }
 
-        if ($categorie_id <= 0)
-        {
-            $erreur[] = 'La catégorie est obligatoire';
+        if ($categorieId <= 0) {
+            $erreurs[] = 'La catégorie est obligatoire.';
         }
 
-        if ($erreur)
-            {
-                return $erreur;
-            }
-        
-        return $this->unModele->insert_incidents(
+        if ($erreurs) {
+            return $erreurs;
+        }
+
+        $ok = $this->unModele->insert_incident(
+            (int) $utilisateurId,
             [
-                'titre'=> $titre,
-                'description'=> $description,
-                'priorite'=> $priorite,
-                'categorie_id'=> $categorie_id
+                'titre' => $titre,
+                'description' => $description,
+                'priorite' => $priorite,
+                'categorie_id' => $categorieId,
+                'bloquant' => $bloquant
+            ]
+        );
 
-            ]);
-
+        return $ok ? [] : ['Ajout impossible.'];
     }
-
 }

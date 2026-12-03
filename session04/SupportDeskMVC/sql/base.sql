@@ -26,7 +26,7 @@ CREATE TABLE incident (
     statut VARCHAR(20) NOT NULL DEFAULT 'ouvert',
     utilisateur_id INT NOT NULL,
     categorie_id INT NOT NULL,
-    bloquant TINYINT DEFAULT 0,
+    bloquant TINYINT(1) NOT NULL DEFAULT 0,
     date_creation DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (utilisateur_id) REFERENCES utilisateur(id),
     FOREIGN KEY (categorie_id) REFERENCES categorie(id)
@@ -70,7 +70,8 @@ INSERT INTO incident (
     priorite,
     statut,
     utilisateur_id,
-    categorie_id
+    categorie_id,
+    bloquant
 ) VALUES
 (
     'Wi-Fi impossible',
@@ -78,7 +79,8 @@ INSERT INTO incident (
     'haute',
     'ouvert',
     1,
-    3
+    3,
+    1
 ),
 (
     'Erreur logiciel',
@@ -86,7 +88,8 @@ INSERT INTO incident (
     'normale',
     'en_cours',
     1,
-    2
+    2,
+    0
 ),
 (
     'Écran secondaire',
@@ -94,5 +97,6 @@ INSERT INTO incident (
     'basse',
     'ouvert',
     2,
-    1
+    1,
+    0
 );

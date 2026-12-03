@@ -1,10 +1,11 @@
-<form method="post">
+<form method="post" action="Index.php">
     <p>
         <label for="titre">Titre</label><br>
         <input
             type="text"
             id="titre"
             name="titre"
+            maxlength="150"
             required
         >
     </p>
@@ -14,6 +15,7 @@
         <textarea
             id="description"
             name="description"
+            rows="5"
             required
         ></textarea>
     </p>
@@ -21,13 +23,12 @@
     <p>
         <label for="priorite">Priorité</label><br>
         <select id="priorite" name="priorite" required>
-            <option value="normale">Normale</option>
             <option value="basse">Basse</option>
+            <option value="normale" selected>Normale</option>
             <option value="haute">Haute</option>
         </select>
     </p>
 
-    
     <p>
         <label for="categorie_id">Catégorie</label><br>
         <select id="categorie_id" name="categorie_id" required>
@@ -46,11 +47,13 @@
     </p>
 
     <p>
-        <label for="bloquant">
-            Incident bloquant :
+        <label>
             <input type="checkbox" name="bloquant" value="1">
+            Incident bloquant
         </label>
     </p>
 
-    <button type="submit" name="Valider">Créer l'incident</button>
+    <button type="submit" name="Valider">
+        Créer l'incident
+    </button>
 </form>
